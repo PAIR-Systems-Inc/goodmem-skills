@@ -17,7 +17,7 @@ Use the returned space UUID as `SPACE_ID`. If no embedder is available, follow [
 
 Upload original documents directly when GoodMem supports their format. For a new corpus, pilot a representative file first. Wait for it to finish and inspect a retrieved passage before importing the rest, especially when a scan may require OCR. Keep the pilot's ID and exclude it from the remaining input. Use one of these paths for each file:
 
-- **Folder with common settings.** Point `MANUAL_DIR` at a staging folder containing only files that need the same settings. Keep files that require individual version tags outside that folder. Preview with `goodmem memory create-batch --space-id "$SPACE_ID" --dir "$MANUAL_DIR" --dry-run`. Then run the same command without `--dry-run` for an authorized import. Batch imports store the relative path under `filename`. Some CLI versions print an upload count during preview. Only the actual import produces memories.
+- **Folder with common settings.** Point `MANUAL_DIR` at a staging folder containing only files that need the same settings. Keep files that require individual version tags outside that folder. Preview with `goodmem memory create-batch --space-id "$SPACE_ID" --dir "$MANUAL_DIR" --dry-run`. Then run the same command without `--dry-run` for an authorized import. Batch imports store the relative path under `filename`. A dry run previews the batch. Verify the actual import by checking processing status and retrieving a passage.
 - **Files requiring metadata filters.** Use individual uploads with explicit metadata. For example, issue the following for edition 2.0 and use its own file and version for edition 1.0. Use the same relative source-path convention for all filename values. A version filter excludes files whose metadata has no version field.
 
 ```sh
@@ -25,7 +25,7 @@ goodmem memory create --space-id "$SPACE_ID" --file "$MANUAL_V2" \
   --metadata '{"source":"product-manual","version":"2.0","filename":"manual-2.0.pdf"}'
 ```
 
-Check `goodmem memory create --help` or `create-batch --help` for chunking defaults. On v1.0.345 both commands default to recursive chunking. If your pilot uses a different strategy, pass it explicitly on each upload, for example `--chunking sentence` plus the chosen bounds. Newer versions can inherit the space default.
+Both `memory create` and `memory create-batch` inherit the space’s chunking configuration when chunking flags are omitted. To use a different strategy for the import, pass it explicitly, for example `--chunking sentence` with the bounds used in the pilot.
 
 Keep each source path and returned memory ID. For a large folder, retain the actual batch's counts and reconcile the `filename` metadata from the paginated memory list with the intended files. On partial success, retry only verified missing files. Investigate failed memories using their processing history. Blindly replaying the batch can duplicate successful uploads.
 
@@ -52,7 +52,7 @@ Use a new private working directory outside the source folder. Set `INSTANCE_SKI
 )
 ```
 
-For a reviewed file, the following Bash block uploads one memory per row. Use a fresh working directory for the initial import. The loop records a receipt per accepted ID. Keep the reviewed input and receipts together. If these records need the space's custom chunking on v1.0.345, pass the strategy and bounds to the loop's create command as well.
+For a reviewed file, the following Bash block uploads one memory per row. Use a fresh working directory for the initial import. The loop records a receipt per accepted ID. Keep the reviewed input and receipts together.
 
 ```bash
 (
