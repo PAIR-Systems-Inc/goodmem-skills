@@ -1,6 +1,6 @@
 ---
 name: goodmem-cloud
-description: Manage GoodMem Cloud workspaces, hosted instances, billing, model tuning, and tuned-model downloads with the goodmem cloud CLI. Use when provisioning an instance or connecting it to a local profile.
+description: Use the goodmem cloud CLI to manage workspaces, hosted instances, billing, and retrieval logging, connect an instance to a local profile, compare retrieval pipelines, fine-tune models, read evaluation reports, and download trained weights.
 ---
 
 # Manage GoodMem Cloud
@@ -31,8 +31,15 @@ The first command saves a profile with an instance credential. The second uses t
 ## Choose the operation
 
 - **Provision**. Use the workspace catalog for available regions and sizes. Preview the chosen sizing spec with `goodmem cloud instance estimate --workspace "$WORKSPACE" --spec instance.json`. For a provisioning request, create with the agreed spec and use `goodmem cloud instance wait` on the returned instance ID. An estimate request ends with the estimate.
-- **Tune**. Discover source memory spaces with `goodmem cloud fine-tune spaces` and supported models with `goodmem cloud fine-tune base-models` for the selected instance. Plan with `goodmem cloud fine-tune plan --spec train.json`. Report blockers and estimated cost. When submitting a requested job, apply the user's budget with `--max-cost` and keep the returned job ID.
-- **Download a tuned model**. List artifacts with `goodmem cloud tuned-model list --workspace "$WORKSPACE" --format json`. Take the job and artifact IDs from the same result. Download with `goodmem cloud tuned-model download "$JOB" --artifact "$ARTIFACT" --workspace "$WORKSPACE" --out "$DESTINATION"`. Omitting `--artifact` selects the primary artifact. Report the saved path after the command succeeds.
+- **Compare existing pipelines**. Use the [optimizer recipe](references/compare-pipelines.md) to test the current embedder against an alternative or reranker on the user's corpus. For an existing run, go directly to its results.
+- **Fine-tune model weights**. Start with a running GoodMem Cloud instance and one or more populated memory spaces on it. Use the [fine-tuning recipe](references/fine-tune.md) to check passage count and evaluation coverage, build a spec, preview cost, monitor training, compare with the base model and verify the download. Apply the user's budget with `--max-cost` on submission. A readiness or estimate request ends with the plan.
+- **Download a tuned model**. Run `goodmem cloud tuned-model list --workspace "$WORKSPACE" --format json`. Select the row for the intended job and model slot, then pass its `artifactId` as the positional argument in `goodmem cloud tuned-model download "$ARTIFACT_ID" --workspace "$WORKSPACE" --out "$DESTINATION"`. Report the saved path and the CLI's integrity-verification result. If the installed CLI advertises a different usage, follow its local `--help`.
 - **Inspect billing**. Start with `goodmem cloud billing overview --workspace "$WORKSPACE" --format json`. Use the usage and statement commands for a breakdown.
 
-Use the installed command's `--help` for supported flags and spec examples. [Generated Cloud CLI reference](https://docs.goodmem.ai/docs/reference/cli/cloud/goodmem_cloud/)
+Check `goodmem version` and the installed command's `--help`. If `tuned-model` has no download subcommand or the budget flag uses cents, use the [v1.0.345 command equivalents](references/fine-tune.md#cli-compatibility). [Generated Cloud CLI reference](https://docs.goodmem.ai/docs/reference/cli/cloud/goodmem_cloud/)
+
+## Query logging and tuning
+
+Inspect coverage with `goodmem cloud instance retrieval-logging get "$INSTANCE" --workspace "$WORKSPACE"`. Read the plan for the actual count and source of available queries. With logging off, a fine-tune can generate queries from documents; the optimizer can use supplied or synthesized queries. Report how this affects confidence on real traffic.
+
+A suggestion in a plan or report to enable logging does not authorize it. Treat a change in collection as a separate, explicitly authorized operation. Cloud's `enable --consent` enables instance-wide recording. Durable retrieve logs can include prompts, filters, retrieved passages, replies and caller identifiers. Before expanding collection, establish the target, purpose, authorized readers and retention. Consider caller opt-in or an expiring policy scoped to the evaluation space. Disabling blanket collection affects future matching traffic. Existing records remain subject to retention, and other policies or caller opt-ins can still record requests. [Logging controls, permissions and retention](https://docs.goodmem.ai/docs/reference/security/retrieve-memory-logging/)
