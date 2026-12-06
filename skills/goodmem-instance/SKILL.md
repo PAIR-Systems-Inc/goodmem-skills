@@ -13,6 +13,10 @@ Work on the instance and memory space the user selected. A managed instance expo
 - **Hosted gateway** uses browser sign-in and operates on the managed instance selected there. **Direct stdio MCP** uses the instance REST URL and an instance API key. Both expose `goodmem_memories_retrieve`. Inspect the connected server's tools and schemas for supported writes. If multiple connections could match, resolve the target before reading or writing. Keep a read-only connection read-only unless the user wants to set up write access.
 - **Core CLI** uses a gRPC endpoint and an instance API key or a saved profile. Select a profile for the command with `GOODMEM_PROFILE`. SDKs use the instance REST base URL. Keep credentials in the user's configured client or environment. A self-hosted instance works independently of a Cloud account. [CLI profiles](https://docs.goodmem.ai/docs/reference/cli/profile/goodmem_profile/) · [Language SDK references](https://docs.goodmem.ai/docs/reference/sdk/)
 
+## Load a corpus
+
+For a folder, structured export, empty space, or version-sensitive search, follow [From manuals and tickets to a cited answer](references/load-and-query.md). It covers choosing an embedder, preparing a space, preserving source IDs and versions, checking processing failures, and testing retrieval. If the goal includes Cloud tuning, hand off the hosted instance ID, space UUID, processing counts and a verified retrieval to the Cloud workflow. The fine-tune planner measures passages separately.
+
 ## Answer a question from memory
 
 1. Resolve the requested space by name or ID. With the CLI, use `goodmem space list`.

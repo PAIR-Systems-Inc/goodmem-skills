@@ -7,7 +7,9 @@ Install GoodMem workflows for Claude Code, Codex, OpenCode, and other agents tha
 | [Use a GoodMem instance](skills/goodmem-instance/SKILL.md) to search memory spaces, ingest documents, or write an SDK integration | `npx skills add PAIR-Systems-Inc/goodmem-skills --skill goodmem-instance` |
 | [Manage GoodMem Cloud](skills/goodmem-cloud/SKILL.md) to provision instances, inspect billing, run tuning jobs, or download models | `npx skills add PAIR-Systems-Inc/goodmem-skills --skill goodmem-cloud` |
 
-The default install applies to the current project. Add `-g` for an installation across projects. To select a specific release, append its Git tag to the repository name, for example `PAIR-Systems-Inc/goodmem-skills@v1.0.0`.
+The default install applies to the current project. Add `-g` for an installation across projects. To pin a version, append a [release tag](https://github.com/PAIR-Systems-Inc/goodmem-skills/releases) to the repository name.
+
+Worked examples cover [loading data and verifying a cited answer](skills/goodmem-instance/references/load-and-query.md), [comparing retrieval pipelines](skills/goodmem-cloud/references/compare-pipelines.md), and [checking fine-tuning readiness, evaluating a run and downloading its model](skills/goodmem-cloud/references/fine-tune.md).
 
 ## Connect live tools
 
