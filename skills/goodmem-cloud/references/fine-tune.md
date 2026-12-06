@@ -2,17 +2,6 @@
 
 For an existing run, start at **Read the report**. For a new run, select the workspace and instance first. The source must be a hosted instance with indexed material in one or more selected spaces. Files on a laptop and memories on another instance are outside that selection.
 
-## CLI compatibility
-
-Check `goodmem version` and the command group's help. Use a new, unused destination for a download, including on older versions that can replace an existing file. The examples below use the current command layout. On the published **v1.0.345** CLI, use these equivalents:
-
-| Operation | v1.0.345 command |
-| --- | --- |
-| List source spaces or base models | `goodmem cloud tuning corpora --workspace "$WORKSPACE" --instance "$INSTANCE"` or `goodmem cloud tuning base-models --workspace "$WORKSPACE"` |
-| Cap the fine-tune | On `fine-tune create`, use `--max-cost-cents` with a whole number of cents. A USD 5.00 limit is 500 cents. |
-| Identify an output from a completed job | `goodmem cloud tuning artifact list "$JOB" --workspace "$WORKSPACE" --format json`. Select the row whose `modelKind` matches the requested output, check its `stepKey`, and use its `id`. |
-| Download that output | `goodmem cloud tuning artifact download "$JOB" --artifact "$ARTIFACT_ID" --workspace "$WORKSPACE" --out "$DESTINATION"`. This job-scoped command is distinct from the current `tuned-model download ARTIFACT_ID`. |
-
 ## Check the source
 
 ```sh
@@ -68,7 +57,7 @@ goodmem cloud tuned-model list --workspace "$WORKSPACE" --format json
 
 Compare base and tuned nDCG@10, recall and the paired difference interval in `vsBaseline`. Report the query source, sample size, evidence verdict and whether the charge is final. A positive change on a small written test set can warrant more testing while still leaving the base model in use. A successful job with insufficient evidence can still produce downloadable weights.
 
-Select `artifactId` from the row matching `jobId` and the desired `slot` (embedder or reranker). Choose a new local output path. The current model download command accepts that artifact ID directly:
+Select `artifactId` from the row matching `jobId` and the desired `slot` (embedder or reranker). Pass that artifact ID to the download command and choose a new local output path.
 
 ```sh
 goodmem cloud tuned-model download "$ARTIFACT_ID" --workspace "$WORKSPACE" --out "$DESTINATION"
