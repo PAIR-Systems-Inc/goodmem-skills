@@ -9,4 +9,17 @@ Install GoodMem workflows for Claude Code, Codex, OpenCode, and other agents tha
 
 The default install applies to the current project. Add `-g` for an installation across projects. To select a specific release, append its Git tag to the repository name, for example `PAIR-Systems-Inc/goodmem-skills@v1.0.0`.
 
-Skills provide instructions. To connect live tools, use the [built-in read-only Server MCP](https://docs.goodmem.ai/docs/reference/mcp/), the [Claude Code plugin](https://docs.goodmem.ai/docs/integrations/coding-agents/claude-code-plugin/), or the [Codex plugin](https://docs.goodmem.ai/docs/integrations/coding-agents/codex/). The instance skill also works with a configured core CLI or SDK. For Cloud management, install the GoodMem CLI and sign in with `goodmem cloud auth login`. [GoodMem Quick Start](https://goodmem.ai/quick-start)
+## Connect live tools
+
+The instance skill works with a configured core CLI, SDK, or MCP connection. To search and cite existing documents with a read-only key, connect to the [built-in Server MCP](https://docs.goodmem.ai/docs/reference/mcp/). Codex users can connect to a managed instance through the [GoodMem Codex plugin](https://docs.goodmem.ai/docs/integrations/coding-agents/codex/).
+
+For Claude Code, PAIR's marketplace distributes the plugin with both the direct instance connection and the hosted Cloud gateway. Run these inside Claude Code:
+
+```text
+/plugin marketplace add PAIR-Systems-Inc/goodmem-claude-code-plugin
+/plugin install goodmem@goodmem-plugins
+```
+
+For a managed instance, select `goodmem-gateway` in `/mcp` and choose **Authenticate**. For a direct connection, configure the instance URL and API key in the environment before launching Claude Code. [PAIR plugin connection guide](https://github.com/PAIR-Systems-Inc/goodmem-claude-code-plugin#connecting)
+
+For Cloud workspace management, install the GoodMem CLI and sign in with `goodmem cloud auth login`. [GoodMem Quick Start](https://goodmem.ai/quick-start)
