@@ -4,6 +4,8 @@ For an existing run, start at **Read the report**. For a new run, select the wor
 
 ## Check the source
 
+For a readiness or cost question, keep the instance and data unchanged. If a paused instance, missing space or access restriction prevents the check, explain the blocker and stop. The recovery steps below require separate approval.
+
 ```sh
 goodmem cloud instance list --workspace "$WORKSPACE"
 goodmem cloud fine-tune spaces --workspace "$WORKSPACE" --instance "$INSTANCE"
@@ -24,16 +26,18 @@ jq -n --arg instance "$INSTANCE" --arg space "$SPACE_ID" --arg model "$BASE_MODE
 goodmem cloud fine-tune plan --workspace "$WORKSPACE" --spec train.json --format json
 ```
 
-Read `passageCount`, `blockers`, `realQueries`, `testSet`, `warnings` and `total`. Answer two questions separately:
+A blocked plan can return a nonzero exit status **and** a JSON report on standard output. Inspect that report for blockers before stopping. If no report is available, explain the CLI error. Never infer a zero cost from a failed request or a null price.
+
+Read `passageCount`, `blockers`, `realQueries`, `testSet`, `warnings` and `total`. Answer two questions separately.
 
 - **Can training run?** The current planner requires at least 100 eligible passages across the selected spaces. Use the plan's count and reported minimum. A file can yield several passages or none. If blocked, inspect extraction and add useful source coverage before replanning.
 - **Can the test support a recommendation?** Check the number and origin of test queries. For example, 42 documents yielding 111 passages supported training, but produced only 22 written test queries with logging off. That run needed at least 50 for a recommendation. Report this limitation before a paid run. More representative material can improve coverage. Enabling logging only collects future searches. Changing it requires separate authorization as described in the main skill.
 
-Report the time and cost range and distinguish an estimate from the job's spending cap. If the user only asked whether the corpus is ready, return the assessment here.
+Separate observed searches from synthetic queries generated from the corpus. Identify the source of relevance labels when reported. A logged search alone does not establish relevance. If the planner omits a count, label source or price, report it as unknown. Report the time and cost range and distinguish the estimate from the job's spending cap. **Stop here for readiness and estimate requests**, including blocked plans. Leave logging unchanged.
 
 ## Submit and monitor a requested run
 
-Set `MAX_COST_USD` to the user's budget for this run. Capture the returned job ID as `JOB`. If submission is interrupted, check `fine-tune list` for the intended job before resubmitting.
+Get explicit approval for the reviewed spec and a USD limit before submission. Replan and reconfirm if the spec changes. Set `MAX_COST_USD` to the approved limit for this run. Capture the returned job ID as `JOB`. If submission is interrupted, check `fine-tune list` for the intended job before resubmitting.
 
 ```sh
 goodmem cloud fine-tune create --workspace "$WORKSPACE" --spec train.json --max-cost "$MAX_COST_USD"

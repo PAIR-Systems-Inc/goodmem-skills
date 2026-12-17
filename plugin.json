@@ -1,0 +1,19 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "goodmem",
+  "displayName": "GoodMem",
+  "version": "1.2.0",
+  "description": "Search project memory, compare retrieval pipelines and plan model tuning with the GoodMem CLI.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find the decision in my project notes and cite its source.",
+    "Compare the results of my latest retrieval experiments.",
+    "Estimate the cost of tuning my embedder without starting training."
+  ],
+  "author": {
+    "name": "PAIR Systems, Inc.",
+    "url": "https://pairsys.ai"
+  },
+  "homepage": "https://goodmem.ai/quick-start",
+  "repository": "https://github.com/PAIR-Systems-Inc/goodmem-skills"
+}

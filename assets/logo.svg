@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>GoodMem logo</title>
+  <defs>
+    <linearGradient id="light" x1="96" y1="1" x2="96" y2="160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39b3fc"/>
+      <stop offset="1" stop-color="#3ab2fc"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="18" y1="70" x2="135" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e6ed5"/>
+      <stop offset="1" stop-color="#2070d6"/>
+    </linearGradient>
+    <linearGradient id="inner" x1="48" y1="90" x2="96" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1c48a8"/>
+      <stop offset="1" stop-color="#1e4cad"/>
+    </linearGradient>
+    <linearGradient id="upper-shadow" x1="143" y1="48" x2="143" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1c4094"/>
+      <stop offset="1" stop-color="#1a3b8b"/>
+    </linearGradient>
+    <linearGradient id="right" x1="135" y1="132" x2="173" y2="132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#204dae"/>
+      <stop offset="1" stop-color="#1e4aaa"/>
+    </linearGradient>
+    <linearGradient id="lower-shadow" x1="99" y1="140" x2="124" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1c3c8d"/>
+      <stop offset="1" stop-color="#1b3988"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue)" d="M95.6 1.2 173 44.5V75.4H124L95.6 59.7 69.2 75.3V116.2L105.2 137.1 118.2 129.5 94.5 116.6V93H173V148.7L98.8 190 18 144.2V45.3Z"/>
+  <path fill="url(#inner)" d="M47.8 62.3 95.6 35.5V59.7L69.2 75.3V116.2L47.8 130.5Z"/>
+  <path fill="#1e6ed4" d="M95.6 35.5 143.2 61.8 124 75.4 95.6 59.7Z"/>
+  <path fill="url(#upper-shadow)" d="m143.2 61.8 29.8-17.3v30.9h-49Z"/>
+  <path fill="url(#light)" d="M18 45.3 95.6 1.2 173 44.5 143.2 61.8 95.6 35.5 47.8 62.3Z"/>
+  <path fill="url(#lower-shadow)" d="m98.8 159.8 36.5-20.4v30.3L98.8 190Z"/>
+  <path fill="url(#light)" d="m47.8 130.5 21.4-14.3 36 20.9 13-7.6 17.1 9.9-36.5 20.4Z"/>
+  <path fill="url(#right)" d="M135.3 115.3 173 93V148.7L135.3 169.7Z"/>
+  <path fill="url(#blue)" d="m94.5 93 40.8 22.3v24.1l-40.8-22.8Z"/>
+  <path fill="url(#light)" d="M94.5 93H173L135.3 115.3Z"/>
+</svg>
