@@ -1,6 +1,55 @@
 # GoodMem agent skills
 
-Install GoodMem workflows for Claude Code, Codex, OpenCode, and other agents that support [Agent Skills](https://agentskills.io/specification). Run either command in your project and choose your agent in the installer.
+Search documents with citations, compare retrieval pipelines and estimate the cost of tuning an embedder. Google Antigravity can install both skills together. Other [Agent Skills](https://agentskills.io/specification) clients can install either skill independently.
+
+## Google Antigravity
+
+You need [Antigravity](https://antigravity.google/docs/plugins/) with the `agy plugin` command and the [GoodMem CLI](https://goodmem.ai/quick-start) on your terminal's PATH. For document search, use an existing GoodMem instance and a profile with read access. For tuning estimates, use a GoodMem Cloud workspace with a running instance and indexed documents. The examples use a POSIX shell. The plan recipes also use `jq`.
+
+Check `goodmem version`. For Cloud tasks, check `goodmem cloud --help` too. If you need the CLI, review the installer and run this in your terminal on Linux, macOS or WSL. The flag installs only the CLI.
+
+```sh
+curl -fsSL https://get.goodmem.ai | bash -s -- --cli-only
+```
+
+### Install both skills
+
+```sh
+agy plugin install https://github.com/PAIR-Systems-Inc/goodmem-skills
+agy plugin list --json
+```
+
+Look for an enabled `goodmem` plugin with `goodmem-instance` and `goodmem-cloud`. Start a fresh session. To pin a version, extract the plugin ZIP from [Releases](https://github.com/PAIR-Systems-Inc/goodmem-skills/releases) into a new folder and run `agy plugin install /path/to/extracted-folder` where that folder contains `plugin.json`. Reinstall to upgrade. Remove it with `agy plugin uninstall goodmem`. Your GoodMem profiles and Cloud resources stay in place.
+
+### Choose a connection
+
+- **Existing instance** — Run `goodmem profile list`, then `GOODMEM_PROFILE=my-profile goodmem space list` with your profile name. Self-hosted search works without Cloud sign-in.
+- **GoodMem Cloud** — Check `goodmem cloud context show` and `goodmem cloud auth whoami`. If necessary, run `goodmem cloud auth login` privately in your terminal. Use `--device` on a headless machine. Never paste codes or keys into chat. Specify the workspace and instance when asking for a plan.
+- **Search a hosted instance** — Cloud sign-in and instance profiles are separate. To save an instance key, follow [Connect a hosted instance](skills/goodmem-cloud/SKILL.md#connect-a-hosted-instance-to-the-core-cli) with an unused profile name. If access fails, check the selected profile, permissions and any server or key overrides before retrying. No gateway is required.
+
+### Try a question and a cost estimate
+
+> In my Product support space, how do I export a report in version 2.0? Cite the manual and page. Check whether this hosted space has enough search history to tune its embedder. Estimate the cost and stop before starting a job.
+
+Expect a supported answer or a clear evidence gap, then a separate assessment of passage count and test-query coverage. The agent should distinguish real searches from generated queries, explain blockers and report the planner's cost range when available. It should stop at `goodmem cloud fine-tune plan`.
+
+| Try asking | Expected stopping point |
+| --- | --- |
+| “Compare the finalists in my last optimizer run against the baseline.” | Read the existing report. Explain held-out results and uncertainty. |
+| “Preview an experiment with a second embedder.” | Show the optimizer plan and likely costs. Leave the current pipeline in place. |
+| “Add just manual-2.0.pdf to Product support and verify the answer.” | Confirm the file and destination, check processing and cite the new memory or explain the failure. |
+
+### Data and costs
+
+Installation adds instructions, examples and an optional local CSV helper. It runs no setup hook and sends no project content to GoodMem. When you ask for a search, the selected instance receives the query. Uploads send the selected content. Configured model providers may process either, and the agent can see command results. Cloud plans send the selected resource IDs and spec, including any example questions, to GoodMem Cloud.
+
+Model calls, running infrastructure, optimization and training can incur charges. The skills direct the agent to ask separately before changing logging, provisioning, starting jobs or deleting data. These instructions guide the agent. Use service permissions, read-only credentials and spending limits to enforce access and cost controls.
+
+For help, [open an issue](https://github.com/PAIR-Systems-Inc/goodmem-skills/issues) with versions and redacted errors. To build the package locally, run `python3 tools/package_antigravity.py ../dist` from a checkout with `agy` on your PATH.
+
+## Other agents
+
+For Claude Code, Codex, OpenCode and other compatible agents, run either command in your project and choose your agent in the installer.
 
 | Skill | Install |
 | --- | --- |

@@ -27,9 +27,9 @@ jq -n --arg instance "$INSTANCE" --arg space "$SPACE_ID" \
 goodmem cloud optimizer plan --workspace "$WORKSPACE" --spec search.json --format json
 ```
 
-Review candidate count, effective query budget, held-out budget, estimated duration and billing. Cloud's CPU estimate excludes provider charges for model calls and searches through the instance. A Quick run can fill its budget with synthesized queries. With `observedQueryCount:0` this example requests no logged searches. It leaves the instance's logging policy in place.
+Review candidate count, effective query budget, held-out budget, estimated duration and billing. On a nonzero exit, inspect any returned JSON for blockers and stop. Cloud's CPU estimate excludes provider charges for model calls and searches through the instance. A Quick run can fill its budget with synthesized queries. With `observedQueryCount:0` this example requests no logged searches. It leaves the instance's logging policy in place.
 
-For an authorized run, set `PLAN_DIGEST` from the reviewed plan's `planDigest`. Capture the returned job ID as `JOB` and monitor it:
+**Stop here for a preview.** Obtain separate approval for a run with the reviewed corpus, providers and estimated charges. Set `PLAN_DIGEST` from that plan's `planDigest`. Replan and seek approval again if the digest is stale. Capture the returned job ID as `JOB` and monitor it.
 
 ```sh
 goodmem cloud optimizer create --workspace "$WORKSPACE" --spec search.json --plan-digest "$PLAN_DIGEST"
