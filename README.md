@@ -2,6 +2,16 @@
 
 Search documents with citations, compare retrieval pipelines and estimate the cost of tuning an embedder. Google Antigravity can install both skills together. Other [Agent Skills](https://agentskills.io/specification) clients can install either skill independently.
 
+## Install
+
+For Claude Code, Codex, OpenCode and other compatible agents, run this in your project:
+
+```sh
+npx -y skills add PAIR-Systems-Inc/goodmem-skills -y
+```
+
+It installs both skills for every agent it detects and asks no questions. Check that `.agents/skills/goodmem-instance/SKILL.md` and `.agents/skills/goodmem-cloud/SKILL.md` exist, then start a fresh session. To install one skill, see [Other agents](#other-agents).
+
 ## Google Antigravity
 
 You need [Antigravity](https://antigravity.google/docs/plugins/) with the `agy plugin` command and the [GoodMem CLI](https://goodmem.ai/quick-start) on your terminal's PATH. For document search, use an existing GoodMem instance and a profile with read access. For tuning estimates, use a GoodMem Cloud workspace with a running instance and indexed documents. The examples use a POSIX shell. The plan recipes also use `jq`.
@@ -49,12 +59,12 @@ For help, [open an issue](https://github.com/PAIR-Systems-Inc/goodmem-skills/iss
 
 ## Other agents
 
-For Claude Code, Codex, OpenCode and other compatible agents, run either command in your project and choose your agent in the installer.
+For Claude Code, Codex, OpenCode and other compatible agents, run either command in your project. Neither asks any questions.
 
 | Skill | Install |
 | --- | --- |
-| [Use a GoodMem instance](skills/goodmem-instance/SKILL.md) to search memory spaces, ingest documents, or write an SDK integration | `npx skills add PAIR-Systems-Inc/goodmem-skills --skill goodmem-instance` |
-| [Manage GoodMem Cloud](skills/goodmem-cloud/SKILL.md) to provision instances, inspect billing, run tuning jobs, or download models | `npx skills add PAIR-Systems-Inc/goodmem-skills --skill goodmem-cloud` |
+| [Use a GoodMem instance](skills/goodmem-instance/SKILL.md) to search memory spaces, ingest documents, or write an SDK integration | `npx -y skills add PAIR-Systems-Inc/goodmem-skills --skill goodmem-instance -y` |
+| [Manage GoodMem Cloud](skills/goodmem-cloud/SKILL.md) to provision instances, inspect billing, run tuning jobs, or download models | `npx -y skills add PAIR-Systems-Inc/goodmem-skills --skill goodmem-cloud -y` |
 
 The default install applies to the current project. Add `-g` for an installation across projects. To pin a version, append a [release tag](https://github.com/PAIR-Systems-Inc/goodmem-skills/releases) to the repository name.
 
